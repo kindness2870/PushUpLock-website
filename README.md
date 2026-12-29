@@ -4,30 +4,57 @@ This folder is the repository root. The editable source lives here. The generate
 
 ## Upload and preview
 
-- For a browser upload, select this folder’s **contents** so `build.mjs`, `articles.json`, `assets/` and `docs/` are at the top level. On Mac, press Command–Shift–Period to see hidden files. Check for `.gitignore`, `.nojekyll` and `docs/.nojekyll`. Keep `docs/CNAME`, which holds the custom domain.
+- For a browser upload, select this folder’s **contents** so `build.mjs`, `content/`, `assets/` and `docs/` are at the top level. On Mac, press Command–Shift–Period to see hidden files. Check for `.gitignore`, `.nojekyll` and `docs/.nojekyll`. Keep `docs/CNAME`, which holds the custom domain.
 - The [Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is the **main** branch and **/docs** folder. No workflow is needed.
 - With Python 3, run `python3 preview.py` from this folder. Open [the preview](http://127.0.0.1:8744/), which matches the live site at the domain root. It serves only `docs/`. Stop with Control-C.
 
 ## Update the site
 
-Use Node 22. Edit the page templates, FAQ, tool definitions, rating and App Store link in `build.mjs`. Edit styles, tool behavior and media in the root `assets/`. The silent portrait H.264 video starts with the app lock screen, shows a standard workout, then returns to the lock screen before Bootcamp. The loop restarts after Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`. The step 2 picture is a separate file, `reps.jpg`, so changing the poster doesn't affect it.
+Use Node 22. Edit the text in `content/`, the page templates in `build.mjs`, and styles, tool behavior and media in the root `assets/`.
 
-Run `node build.mjs` from the repository root. This refreshes the portable root pages and the production copy in `docs/`. Preview your changes, then include both the updated source and regenerated files in your next upload. GitHub Pages serves the files in `docs/` directly and never runs this script. Avoid editing generated HTML by hand.
+- `content/en.mjs` and `content/es.mjs` hold the English and Spanish copy: menus, homepage, reviews, FAQ and tools. They have the same shape. Change both.
+- `content/guides/` holds the focused pages, such as Bootcamp Mode and the comparisons. `content/blog/` holds the articles.
+- `assets/tools.js` has its own English and Spanish text at the top.
+
+Run `node build.mjs` from the repository root. This refreshes the portable root pages and the production copy in `docs/`. The build stops if two pages share a URL or a link points to a missing page. Preview your changes, then include both the updated source and regenerated files in your next upload. GitHub Pages serves the files in `docs/` directly and never runs this script. Avoid editing generated HTML by hand.
+
+### Media
+
+- `pushuplock.mp4` is the silent portrait H.264 video on the homepage, in both languages. It starts with the app lock screen, shows a standard workout, then returns to the lock screen before Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`. Keep it near 900 kbps (about 3 MB). Lower rates smear the small text.
+- `reps.jpg` is the step 2 picture. It is separate from the poster.
+- `paint.webp` is the red background texture.
+- `headline.svg` and `headline-es.svg` are the homepage headlines, drawn as shapes.
+- `qr.svg` and `qr-es.svg` hold tracked App Store links. They only show on computers.
+
+### Facts to keep current
+
+The comparison pages quote ratings, features and phones from the other apps' store listings, with the date they were checked. Recheck them now and then and update the date. The reviews are real five-star App Store reviews in the reviewers' own words. The Spanish ones are translations and say so. Prices are left out on purpose because they vary by country.
 
 ## Download tracking
 
-Every download button uses an App Store campaign link named after its page, such as `website-home` or `website-push-up-timer`. See the results in App Store Connect under Analytics, Acquisition, Campaigns. Apple shows a campaign once at least five people have installed from it. The `tracked` function in `build.mjs` builds the links.
+Every download button uses an App Store campaign link named after its page, such as `website-home` or `website-push-up-timer`. See the results in App Store Connect under Analytics, Acquisition, Campaigns. Apple shows a campaign once at least five people have installed from it. Spanish pages use names that start with `website-es-`, and the QR codes use `website-qr` and `website-es-qr`. The `tracked` function in `build.mjs` builds the links.
 
-## Add an article
+## Add a guide or article
 
-Open `articles.json`. It starts with an empty array. Add an object inside the brackets for each real article, newest first. Separate objects with a comma. Use four fields.
+Create two files with the same name, one per language: `content/blog/my-article.en.md` and `content/blog/my-article.es.md`. Use `content/guides/` for a focused page. Start with these lines, then a blank line, then the text.
 
-- `slug` is a unique lowercase URL segment using letters, digits and single hyphens.
-- `title` is the headline.
-- `summary` is a short description for the index and search results.
-- `paragraphs` is an array of plain text strings, one per paragraph.
+```
+slug: my-article
+title: The title for search results
+heading: The headline on the page, with *red words* between asterisks
+summary: One or two sentences for search results and cards.
+date: 2026-12-29
+```
 
-Run `node build.mjs` and check the Blog page and the new article at `blog/<slug>/`. The first article automatically removes the blog index’s noindex directive and adds the index and article to the sitemap. If removing an article or changing a slug, also remove the old generated article directory under both `blog/` and `docs/blog/` locally and in the repository. A web upload does not delete old files.
+- `slug` is the URL, in that file's language. Use lowercase letters, digits and single hyphens.
+- `updated`, `nav` (a short name for cards), `image` and `alt` are optional.
+- The author is always David. Change `AUTHOR` in `build.mjs` to use another name.
+- In the text, use `## Heading`, `### Question`, `- item`, `1. step`, `**bold**` and tables with `|`.
+- Link to other pages with `[words](@bootcamp-mode)`. The name after `@` is the file name without the language, or an English tool URL such as `push-up-timer`. The link goes to the same language automatically.
+- `{{download}}` adds the App Store button. `{{image reps.jpg|Description}}` adds a phone screenshot.
+- Questions under `## FAQ` (or `## Preguntas frecuentes`) also go into the page's structured data.
+
+Run `node build.mjs`. The blog, menus and sitemap update themselves. If you remove a page or change its slug, delete the old folder at the top level and under `docs/`.
 
 ## Public address
 

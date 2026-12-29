@@ -1,5 +1,43 @@
 // Form values are used in memory only. All generated markup uses validated numbers
 // and fixed labels. Inputs have no name attributes and never enter a URL.
+// Text shown by the tools, in the page's language. Keep both lists the same.
+const spanish = document.documentElement.lang === 'es';
+const plural = (n,one,many) => n===1 ? one : many;
+const text = spanish ? {
+  invalid:'Revisa el campo marcado y escribe un valor dentro del rango permitido.',
+  reps:n=>plural(n,'repetición','repeticiones'), Set:'Serie', Workout:'Entrenamiento',
+  sets:n=>plural(n,'serie','series'), workouts:n=>plural(n,'entrenamiento','entrenamientos'),
+  timed:'Cronometrar series · 30 s de trabajo / 45 s de descanso', complete:'¡Meta cumplida!',
+  progress:(done,left)=>done+' hechas · faltan '+left, rest:'Descanso', planned:'Tiempo previsto',
+  pause:'Pausar', resume:'Seguir', skip:'Saltar intervalo', over:'¡Se acabó el tiempo!', finished:'Terminaste todos los intervalos.',
+  total:'en total', finishSet:'Terminar serie', undo:'Deshacer', repsHead:'Repeticiones',
+  tooManySets:'Elige un número de series que no supere el total de flexiones.', reached:'¡Llegaste a tu meta!', completed:'hechas',
+  work:'Trabajo', of:'de', minute:'Minuto', ready:'Prepárate', lower:'Baja', hold:'Aguanta', press:'Sube',
+  about:'Unas', minutes:'minutos', kcalNote:'Total estimado del tiempo activo, con la energía que usas en reposo. Los resultados varían en cada persona.',
+  sec:'s', activity:'Actividad', time:'Tiempo', breaks:n=>plural(n,'pausa','pausas'), inVolume:'de volumen',
+  session:'Sesión', volume:'Volumen', first:'Primera', second:'Segunda', smaller:'Usa un aumento más pequeño para este objetivo.',
+  at:'al', before:'Antes de redondear', percentage:'Porcentaje', rounded:'Peso redondeado',
+  bar:'El total debe ser al menos el peso de la barra vacía.', small:(a,b)=>'Ese peso necesita discos más pequeños. Prueba con '+a+' o '+b+'.',
+  side:'por lado', plate:'Disco', count:'Cantidad por lado', empty:'Usa la barra vacía.',
+  pace:'Revisa la distancia y el tiempo. El ritmo debe estar entre 1 y 60 minutos por km.', distance:'Distancia', elapsed:'Tiempo acumulado (min:s)'
+} : {
+  invalid:'Check the highlighted field and enter a value in the allowed range.',
+  reps:n=>plural(n,'rep','reps'), Set:'Set', Workout:'Workout',
+  sets:n=>plural(n,'set','sets'), workouts:n=>plural(n,'workout','workouts'),
+  timed:'Time sets · 30s work / 45s rest', complete:'Goal complete!',
+  progress:(done,left)=>done+' done · '+left+' left', rest:'Rest', planned:'Planned time',
+  pause:'Pause', resume:'Resume', skip:'Skip interval', over:'Time’s up!', finished:'All intervals finished.',
+  total:'total', finishSet:'Finish set', undo:'Undo', repsHead:'Reps',
+  tooManySets:'Choose no more sets than total reps.', reached:'Goal reached!', completed:'completed',
+  work:'Work', of:'of', minute:'Minute', ready:'Get ready', lower:'Lower', hold:'Hold', press:'Press',
+  about:'About', minutes:'minutes', kcalNote:'Estimated total during active time, including resting energy. Individual results vary.',
+  sec:'sec', activity:'Activity', time:'Time', breaks:n=>plural(n,'break','breaks'), inVolume:'in volume',
+  session:'Session', volume:'Volume', first:'First', second:'Second', smaller:'Use a smaller increment for this target.',
+  at:'at', before:'Before rounding', percentage:'Percentage', rounded:'Rounded load',
+  bar:'The total must be at least the empty bar weight.', small:(a,b)=>'That load needs smaller plates. Try '+a+' or '+b+'.',
+  side:'per side', plate:'Plate', count:'Count per side', empty:'Use the empty bar.',
+  pace:'Check your distance and time. Enter a pace between 1 and 60 minutes per km.', distance:'Distance', elapsed:'Elapsed (min:sec)'
+};
 const form = document.querySelector('[data-tool]');
 const tool = form.dataset.tool;
 const fields = form.querySelector('fieldset');
@@ -11,7 +49,7 @@ let interval;
 let historyLog = [];
 const sequence = (n, fn) => Array.from({length:n}, (_,i) => fn(i));
 const sum = numbers => numbers.reduce((a,b) => a+b,0);
-const format = n => n.toLocaleString('en-US',{maximumFractionDigits:3});
+const format = n => n.toLocaleString(spanish?'es-419':'en-US',{maximumFractionDigits:3});
 const time = seconds => {
   const t = Math.round(seconds);
   return Math.floor(t/60) + ':' + String(t%60).padStart(2,'0');
@@ -36,7 +74,7 @@ function reset() {
 form.addEventListener('reset',reset);
 form.addEventListener('input',reset);
 form.addEventListener('invalid', () => {
-  error.textContent = 'Check the highlighted field and enter a value in the allowed range.';
+  error.textContent = text.invalid;
 },true);
 if (tool==='push-up-calories') {
   controls[1].addEventListener('change', () => {
@@ -62,22 +100,23 @@ function split(total,n) {
 }
 function plan(reps,unit='Set') {
   const total = sum(reps);
-  show(format(total)+' reps · '+reps.length+' '+unit.toLowerCase()+(reps.length===1?'':'s'),
+  const units = unit==='Set' ? text.sets : text.workouts;
+  show(format(total)+' '+text.reps(total)+' · '+reps.length+' '+units(reps.length),
     '<p id="progress"></p><div class="checklist">'+reps.map((n,i)=>
-      '<label><input type="checkbox"><span>'+unit+' '+(i+1)+'<br><b>'+n+(n===1?' rep':' reps')+'</b></span></label>'
-    ).join('')+'</div><button type="button" class="secondary" id="timed">Time sets · 30s work / 45s rest</button><div id="plan-timer"></div>');
+      '<label><input type="checkbox"><span>'+text[unit]+' '+(i+1)+'<br><b>'+n+' '+text.reps(n)+'</b></span></label>'
+    ).join('')+'</div><button type="button" class="secondary" id="timed">'+text.timed+'</button><div id="plan-timer"></div>');
   const boxes = [...result.querySelectorAll('input')];
   const timed = result.querySelector('#timed');
   const progress = () => {
     const done = sum(reps.filter((_,i)=>boxes[i].checked));
     timed.disabled = done===total;
-    result.querySelector('#progress').textContent = done===total?'Goal complete!':format(done)+' done · '+format(total-done)+' left';
+    result.querySelector('#progress').textContent = done===total?text.complete:text.progress(format(done),format(total-done));
   };
   boxes.forEach(box=>box.addEventListener('change',progress));
   progress();
   if (unit!=='Set') timed.remove();
   else timed.onclick = () => {
-    const remaining = reps.flatMap((count,i)=>boxes[i].checked?[]:[['Set '+(i+1)+' · '+count+' reps',30]]);
+    const remaining = reps.flatMap((count,i)=>boxes[i].checked?[]:[[text.Set+' '+(i+1)+' · '+count+' '+text.reps(count),30]]);
     if (!remaining.length) return;
     timed.remove();
     const host = result.querySelector('#plan-timer');
@@ -86,14 +125,14 @@ function plan(reps,unit='Set') {
   };
 }
 function rounds(work,rest) {
-  return work.flatMap((phase,i)=> i && rest ? [['Rest',rest],phase] : [phase]);
+  return work.flatMap((phase,i)=> i && rest ? [[text.rest,rest],phase] : [phase]);
 }
 // Recompute from elapsed time instead of assuming an exact tick interval.
 function start(phases,host=result) {
   const full = sum(phases.map(p=>p[1]));
   fields.disabled = true;
   submit.hidden = true;
-  host.innerHTML = '<div class="timer"><h2 id="phase"></h2><output aria-live="off"></output><p>Planned time · '+time(full)+'</p><div class="actions"><button class="btn" id="pause">Pause</button><button class="secondary" id="skip">Skip interval</button></div></div>';
+  host.innerHTML = '<div class="timer"><h2 id="phase"></h2><output aria-live="off"></output><p>'+text.planned+' · '+time(full)+'</p><div class="actions"><button class="btn" id="pause">'+text.pause+'</button><button class="secondary" id="skip">'+text.skip+'</button></div></div>';
   const phase = host.querySelector('#phase');
   const clock = host.querySelector('output');
   const pause = host.querySelector('#pause');
@@ -106,7 +145,7 @@ function start(phases,host=result) {
     }
     if(index===phases.length) {
       clearInterval(interval);
-      host.innerHTML = '<h2>Time’s up!</h2><p>All intervals finished.</p>';
+      host.innerHTML = '<h2>'+text.over+'</h2><p>'+text.finished+'</p>';
       fields.disabled = false;
       submit.hidden = false;
       return;
@@ -118,7 +157,7 @@ function start(phases,host=result) {
   pause.onclick=()=>{
     if(paused===null) paused=Date.now();
     else {began+=Date.now()-paused; paused=null;}
-    pause.textContent=paused===null?'Pause':'Resume';
+    pause.textContent=paused===null?text.pause:text.resume;
     paint();
   };
   skip.onclick=()=>{index++;began=paused??Date.now();paint();};
@@ -132,9 +171,9 @@ function counter() {
     else sets[sets.length-1]++;
   }
   const current = sets.at(-1);
-  show(current+(current===1?' rep':' reps')+' · Set '+sets.length,
-    '<p>'+sum(sets)+' total reps</p><div class="actions"><button id="end" class="secondary">Finish set</button><button id="undo" class="secondary">Undo</button></div>'+
-    (sets.length>1 ? table('Set','Reps',sets.slice(0,-1).map((n,i)=>[i+1,n])) : ''));
+  show(current+' '+text.reps(current)+' · '+text.Set+' '+sets.length,
+    '<p>'+(spanish?sum(sets)+' '+text.reps(sum(sets))+' '+text.total:sum(sets)+' total reps')+'</p><div class="actions"><button id="end" class="secondary">'+text.finishSet+'</button><button id="undo" class="secondary">'+text.undo+'</button></div>'+
+    (sets.length>1 ? table(text.Set,text.repsHead,sets.slice(0,-1).map((n,i)=>[i+1,n])) : ''));
   const end = result.querySelector('#end'), undo = result.querySelector('#undo');
   end.disabled = !current;
   undo.disabled = !historyLog.length;
@@ -143,11 +182,11 @@ function counter() {
 }
 const calculators = {
   'push-up-calculator'(total,n) {
-    if(n>total) return fail('Choose no more sets than total reps.',1);
+    if(n>total) return fail(text.tooManySets,1);
     plan(split(total,n));
   },
   'push-up-challenge'(target,done,n) {
-    if(done>=target) return show('Goal reached!','<p>'+format(done)+' reps completed.</p>');
+    if(done>=target) return show(text.reached,'<p>'+format(done)+' '+text.reps(done)+' '+text.completed+'.</p>');
     plan(split(target-done,Math.min(target-done,n)),'Workout');
   },
   'push-up-pyramid'(first,step,n) {
@@ -156,46 +195,46 @@ const calculators = {
   },
   'push-up-counter'(){historyLog.push('rep');counter();},
   'push-up-timer'(n,work,rest) {
-    start(rounds(sequence(n,i=>['Work · '+(i+1)+' of '+n,work]),rest));
+    start(rounds(sequence(n,i=>[text.work+' · '+(i+1)+' '+text.of+' '+n,work]),rest));
   },
   'emom-timer'(n,reps) {
-    start(sequence(n,i=>['Minute '+(i+1)+' of '+n+' · '+reps+' reps ('+n*reps+' total)',60]));
+    start(sequence(n,i=>[text.minute+' '+(i+1)+' '+text.of+' '+n+' · '+reps+' '+text.reps(reps)+' ('+n*reps+' '+text.total+')',60]));
   },
   'push-up-tempo'(n,down,hold,up) {
-    const phases = [['Get ready',3]];
+    const phases = [[text.ready,3]];
     for(let i=1;i<=n;i++) {
-      const mark=' · '+i+' of '+n;
-      phases.push(['Lower'+mark,down]);
-      if(hold) phases.push(['Hold'+mark,hold]);
-      phases.push(['Press'+mark,up]);
+      const mark=' · '+i+' '+text.of+' '+n;
+      phases.push([text.lower+mark,down]);
+      if(hold) phases.push([text.hold+mark,hold]);
+      phases.push([text.press+mark,up]);
     }
     start(phases);
   },
   'push-up-calories'(weight,unit,minutes,met) {
     const kg = weight*(unit==='lb'?0.45359237:1);
     const kcal = met*kg*minutes/60;
-    show('About '+(kcal<1?kcal.toFixed(2):Math.round(kcal))+' kcal',
-      '<p>'+met+' METs × '+format(kg)+' kg × '+minutes+' minutes ÷ 60</p><p>Estimated total during active time, including resting energy. Individual results vary.</p>');
+    show(text.about+' '+(kcal<1?kcal.toFixed(2):Math.round(kcal))+' kcal',
+      '<p>'+met+(spanish?' MET × ':' METs × ')+format(kg)+' kg × '+minutes+' '+text.minutes+' ÷ 60</p><p>'+text.kcalNote+'</p>');
   },
   'workout-duration'(sets,reps,seconds,rest) {
     const work=sets*reps*seconds, breaks=(sets-1)*rest;
-    const duration=s=>Math.floor(s/60)+' min '+s%60+' sec';
-    show(duration(work+breaks),table('Activity','Time',[['Work · '+sets*reps+' reps',duration(work)],['Rest · '+(sets-1)+' breaks',duration(breaks)]]));
+    const duration=s=>Math.floor(s/60)+' min '+s%60+' '+text.sec;
+    show(duration(work+breaks),table(text.activity,text.time,[[text.work+' · '+sets*reps+' '+text.reps(sets*reps),duration(work)],[text.rest+' · '+(sets-1)+' '+text.breaks(sets-1),duration(breaks)]]));
   },
   'workout-volume'(a,b,c,d,e,f,unit) {
     const first=a*b*c, second=d*e*f, change=(second/first-1)*100;
-    show((change>0?'+':'')+format(change)+'% in volume',table('Session','Volume',[
-      ['First · '+a*b+' reps',format(first)+' '+unit],['Second · '+d*e+' reps',format(second)+' '+unit]]));
+    show((change>0?'+':'')+format(change)+'% '+text.inVolume,table(text.session,text.volume,[
+      [text.first+' · '+a*b+' '+text.reps(a*b),format(first)+' '+unit],[text.second+' · '+d*e+' '+text.reps(d*e),format(second)+' '+unit]]));
   },
   'lifting-percentages'(max,unit,step,target) {
     const raw=p=>max*p/100;
     const load=p=>Math.round(raw(p)/step+1e-10)*step;
-    if(!load(target)) return fail('Use a smaller increment for this target.',2);
-    show(format(load(target))+' '+unit+' at '+target+'%','<p>Before rounding · '+format(raw(target))+' '+unit+'</p>'+
-      table('Percentage','Rounded load',sequence(11,i=>50+i*5).map(p=>[p+'%',format(load(p))+' '+unit])));
+    if(!load(target)) return fail(text.smaller,2);
+    show(format(load(target))+' '+unit+' '+text.at+' '+target+'%','<p>'+text.before+' · '+format(raw(target))+' '+unit+'</p>'+
+      table(text.percentage,text.rounded,sequence(11,i=>50+i*5).map(p=>[p+'%',format(load(p))+' '+unit])));
   },
   'barbell-plates'(unit,total,bar) {
-    if(total<bar) return fail('The total must be at least the empty bar weight.',1);
+    if(total<bar) return fail(text.bar,1);
     const plates=unit==='kg'?[25,20,15,10,5,2.5,1.25]:[45,35,25,10,5,2.5];
     let left=(total-bar)/2;
     const rows=[];
@@ -204,14 +243,14 @@ const calculators = {
       if(n) rows.push([size+' '+unit,n]);
       left-=size*n;
     }
-    if(left) return fail('That load needs smaller plates. Try '+(total-2*left)+' '+unit+' or '+(total-2*left+2*plates.at(-1))+' '+unit+'.',1);
-    show((total-bar)/2+' '+unit+' per side',rows.length?table('Plate','Count per side',rows):'<p>Use the empty bar.</p>');
+    if(left) return fail(text.small((total-2*left)+' '+unit,(total-2*left+2*plates.at(-1))+' '+unit),1);
+    show((total-bar)/2+' '+unit+' '+text.side,rows.length?table(text.plate,text.count,rows):'<p>'+text.empty+'</p>');
   },
   'running-pace'(distance,unit,minutes,seconds) {
     const total=minutes*60+seconds,km=distance*(unit==='mi'?1.609344:1);
-    if(total<km*60 || total>km*3600) return fail('Check your distance and time. Enter a pace between 1 and 60 minutes per km.',2);
+    if(total<km*60 || total>km*3600) return fail(text.pace,2);
     show(time(total/km)+' / km · '+time(total/km*1.609344)+' / mi','<p>'+format(3600*km/total)+' km/h</p>'+
-      table('Distance','Elapsed (min:sec)',sequence(Math.ceil(distance),i=>{
+      table(text.distance,text.elapsed,sequence(Math.ceil(distance),i=>{
         const d=Math.min(distance,i+1);
         return [d+' '+unit,time(total*d/distance)];
       })));

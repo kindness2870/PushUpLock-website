@@ -8,6 +8,19 @@
 - [FAQ](https://pushuplock.com/#faq)
 - [Download on the App Store](https://apps.apple.com/us/app/pushuplock-push-up-blocker/id6753698904)
 
+## Guides and comparisons
+
+- [Bootcamp Mode](https://pushuplock.com/bootcamp-mode/): Bootcamp Mode turns push-ups into a rhythm game on iPhone. Follow your trainer’s calls, protect your health and win the set to unlock your apps.
+- [Morning phone lock](https://pushuplock.com/morning-phone-lock/): Set a morning lock on your iPhone that blocks apps until you finish your push-ups. See how to set it up, keep essentials open and handle days off.
+- [Block TikTok until you exercise](https://pushuplock.com/block-tiktok-until-you-exercise/): Block TikTok on your iPhone until you’ve done your push-ups. Follow five steps, close the browser loophole and fix TikTok if it isn’t locking.
+- [Pushscroll alternative](https://pushuplock.com/pushscroll-alternative/): PushUpLock and Pushscroll both make you exercise before you scroll. Compare how each one unlocks apps, what’s free and which phones they support.
+- [Push Up Arena alternative](https://pushuplock.com/push-up-arena-alternative/): Push Up Arena is a push-up battle game. PushUpLock blocks your apps until you do your push-ups. Compare features, free options and phones.
+
+## Articles
+
+- [How to Count Push-Ups With Your iPhone Camera](https://pushuplock.com/blog/count-push-ups-with-iphone-camera/): Set up your iPhone so the camera counts every push-up. Get the angle, distance and lighting right, and fix missed reps.
+- [How Many Push-Ups Should Unlock Your Phone?](https://pushuplock.com/blog/how-many-push-ups-to-unlock-your-phone/): Pick a push-up goal you can finish every day. Use a simple starting point, split it into sets and know when to raise it.
+
 ## Free browser tools
 
 [All tools](https://pushuplock.com/tools/) run locally in the visitor's browser.
@@ -25,3 +38,12 @@
 - [Lifting percentage calculator](https://pushuplock.com/lifting-percentages/): Turn a known one-rep max into a training weight chart with loads rounded to your available increments.
 - [Barbell plate calculator](https://pushuplock.com/barbell-plates/): Find the matching plates to put on each side of your bar for a target weight in pounds or kilograms.
 - [Running pace and splits calculator](https://pushuplock.com/running-pace/): Calculate pace per kilometer and mile, speed and cumulative splits from a run distance and finish time.
+
+## Español
+
+- [PushUpLock en español](https://pushuplock.com/es/)
+- [Modo Bootcamp](https://pushuplock.com/es/modo-bootcamp/): El Modo Bootcamp convierte tus flexiones en un juego de ritmo para iPhone. Sigue a tu entrenador, cuida tu vida y gana la serie para desbloquear tus apps.
+- [Bloqueo matutino](https://pushuplock.com/es/bloquear-apps-por-la-manana/): Programa un bloqueo matutino en tu iPhone que no se quita hasta que haces tus flexiones. Aprende a configurarlo y a dejar abierto lo esencial.
+- [Bloquear TikTok hasta hacer ejercicio](https://pushuplock.com/es/bloquear-tiktok-hasta-hacer-ejercicio/): Bloquea TikTok en tu iPhone hasta hacer tus flexiones. Sigue cinco pasos, cierra el atajo del navegador y soluciona el bloqueo si no funciona.
+- [Alternativa a Pushscroll](https://pushuplock.com/es/alternativa-a-pushscroll/): PushUpLock y Pushscroll te hacen ejercitarte antes de usar tus apps. Compara cómo desbloquea cada una, qué es gratis y en qué teléfonos funcionan.
+- [Alternativa a Push Up Arena](https://pushuplock.com/es/alternativa-a-push-up-arena/): Push Up Arena es un juego de batallas con flexiones. PushUpLock bloquea tus apps hasta que haces tus flexiones. Compara funciones, opciones gratis y teléfonos.
