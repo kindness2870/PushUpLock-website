@@ -1,6 +1,6 @@
 # PushUpLock
 
-> PushUpLock is an iPhone app by PopChunk LLC. It uses Apple Screen Time to block apps until a push-up goal is met. The iPhone camera counts repetitions on the device. One daily lock is free. Pro supports up to ten. Android is coming in Q1 2027.
+> PushUpLock is an iPhone app by PopChunk LLC. It uses Apple Screen Time to block apps until a push-up goal is met. The iPhone camera counts repetitions on the device. One daily lock is free. Pro supports up to ten and includes Bootcamp Mode, a push-up rhythm game. Android is coming in Q1 2027.
 
 ## Product
 

@@ -12,6 +12,9 @@ const posts=JSON.parse(readFileSync('articles.json','utf8'))
 if (!Array.isArray(posts)) throw Error('articles.json must be an array.')
 const escapeHTML = str=>str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const store='https://apps.apple.com/us/app/pushuplock-push-up-blocker/id6753698904'
+// Download buttons use App Store campaign links so App Analytics > Campaigns shows which page led to installs.
+// Structured data and llms.txt keep the plain store link. Campaign names are limited to 30 characters.
+const tracked=slug=>`https://apps.apple.com/app/apple-store/id6753698904?pt=127954692&amp;ct=${('website-'+(slug.replace(/\/$/,'').replaceAll('/','-')||'home')).slice(0,30)}&amp;mt=8`
 const apple='<path fill="currentColor" stroke="none" d="M17.7 0c.15 1.4-.45 2.9-1.35 4.02-.98 1.19-2.52 2.1-4.05 1.95-.21-1.46.52-3.02 1.38-4.01C14.65.83 16.36.02 17.7 0ZM21.6 17.5c-.4 1.03-.6 1.52-1.14 2.45-1.1 1.65-2.25 3.94-4.13 3.97-1.6.04-2-1.06-4.21-1.05-2.2.02-2.67 1.07-4.26 1.06-1.82-.03-3.02-2.08-4.08-3.73C.72 15.53.4 9.86 3.78 7.57a5.8 5.8 0 0 1 5.59-.75c1.08.4 1.77.81 2.67.81.9 0 1.76-.48 3.03-.88a5.72 5.72 0 0 1 6.26 1.99c-3.69 2.17-3.52 6.77.27 8.76Z"/>'
 const marks={
  apple,
@@ -34,17 +37,17 @@ const apps = {
  x:'<path fill="white" fill-rule="evenodd" d="M16 19h21l17 23 20-23h7L57 46l28 36H64L45 57 23 82h-7l26-30Zm10 5 41 53h8L34 24Z"/>'
 }
 const socials = Object.entries(apps).map(([name,d])=>`<div class="social ${name}"><svg viewBox="0 0 100 100">${d}</svg><span>${icon('lock')}</span></div>`).join('')
-const download=`<div class="badges"><a class="store" href="${store}" aria-label="Download PushUpLock on the App Store">${icon("apple")}<span>Download on the<strong>App Store</strong></span></a><div class="android-info">${icon('android')}<span>Android<b>Coming Q1 2027</b></span></div></div>`
+const download=slug=>`<div class="badges"><a class="store" href="${tracked(slug)}" aria-label="Download PushUpLock on the App Store">${icon("apple")}<span>Download on the<strong>App Store</strong></span></a><div class="android-info">${icon('android')}<span>Android<b>Coming Q1 2027</b></span></div></div>`
 const qa=[
  ['How does PushUpLock block apps on iPhone?', 'Give PushUpLock Screen Time permission and set a lock time. PushUpLock blocks apps across categories until you finish your set. To keep essential apps available, add them to Always Allowed in your iPhone’s Screen Time settings. Some apps, including Safari, aren’t covered.'],
  ['How many push-ups do I need to do?', 'You set your own goal. For example, pick 10 push-ups and a 7 AM lock. Once you finish those 10 reps, your apps stay open until the next scheduled lock. You can even finish your first set before the lock starts.'],
- ['Is PushUpLock free?', 'Yes. The free iPhone app includes automatic rep counting and one daily lock time. PushUpLock Pro offers up to 10 lock times per day and additional Bootcamp challenges. Each scheduled lock calls for a new set.'],
+ ['Is PushUpLock free?', 'Yes. The free iPhone app includes automatic rep counting and one daily lock time. PushUpLock Pro gives you up to 10 lock times per day plus Bootcamp Mode. Each scheduled lock calls for a new set.'],
  ['What happens to the camera feed?', 'PushUpLock counts reps by analyzing live camera frames on your iPhone. The rep counter doesn’t save or upload a workout video. Your workout history includes rep counts. You can separately choose to take and save a progress photo.'],
- ['What is Bootcamp Mode?', 'Bootcamp turns push-ups into a rhythm game. A trainer calls out down, up and hold. Follow the cues to keep your health and finish the set. If you run out of health before reaching your goal, your apps stay locked.'],
+ ['What is Bootcamp Mode?', 'Bootcamp Mode is part of PushUpLock Pro. It turns push-ups into a rhythm game. A trainer calls out down, up and hold. Follow the cues to keep your health and finish the set. If you run out of health before reaching your goal, your apps stay locked.'],
  ['Can I skip a day?', 'Yes. Choose Skip Today and follow the prompt to unlock your apps for the rest of the day. You can also turn off blocking in settings.'],
  ['Which phones support PushUpLock?', 'PushUpLock is available for iPhone with iOS 18 or later, in English and Spanish. Android is coming in Q1 2027.']
 ]
-const app={ '@type':'MobileApplication',name:'PushUpLock',alternateName:'PushUpLock: Push Up Blocker',operatingSystem:'iOS 18 or later',applicationCategory:'HealthApplication',downloadUrl:store,sameAs:store,image:'assets/icon.png',inLanguage:['en','es'],offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},author:{'@type':'Organization',name:'PopChunk LLC'},featureList:['Screen Time app blocking','Automatic push-up counting','Streak and level tracking','Bootcamp Mode']}
+const app={ '@type':'MobileApplication',name:'PushUpLock',alternateName:'PushUpLock: Push Up Blocker',operatingSystem:'iOS 18 or later',applicationCategory:'HealthApplication',downloadUrl:store,sameAs:store,image:'assets/icon.png',inLanguage:['en','es'],offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},author:{'@type':'Organization',name:'PopChunk LLC'},featureList:['Screen Time app blocking','Automatic push-up counting','Streak and level tracking','Bootcamp Mode (Pro)']}
 const star='<svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 1 3.3 7.1 7.7 1-5.6 5.4 1.4 7.7-6.8-3.7-6.8 3.7 1.4-7.7L1 9.1l7.7-1Z"/></svg>'
 const toolLink=([path,glyph,title,text],prefix='')=>`<a class="tool-card" href="${prefix+path}">${icon(glyph)}<span><strong>${title}</strong>${text}</span>${icon("arrow")}</a>`
 // Tool definitions: slug, title, summary, fields, submit label, question, explanation, related slug.
@@ -69,10 +72,10 @@ const home=`
 <section class="hero">
  <div class="wrap hero-grid">
   <div class="pitch">
-   <a href="${store}" class="rating"><span aria-hidden="true">${star.repeat(5)}</span><b>4.7</b><span>1.5K App Store ratings</span></a>
+   <a href="${tracked('')}" class="rating"><span aria-hidden="true">${star.repeat(5)}</span><b>4.7</b><span>1.5K App Store ratings</span></a>
    <h1><span class="sr">Lock your apps until you do push-ups.</span><img src="assets/headline.svg" alt="" width="700" height="355" fetchpriority="high"></h1>
    <p>Turn screen time into strength. Set a daily goal and let PushUpLock count your reps before you scroll.</p>
-   ${download}
+   ${download('')}
   </div>
   <div class="stage">
    <div class="art">
@@ -92,7 +95,7 @@ const home=`
  <h2>How it <em>works</em></h2>
  <div class="steps">${[
  ['Set your lock','Pick your lock time and rep goal. Keep essentials available with Always Allowed in Screen Time.','locked','A blocked app showing the PushUpLock reminder to do push-ups'],
- ['Get your reps in','Prop up your iPhone. The camera counts your push-ups on the device. Want a challenge? Follow the trainer in Bootcamp Mode.','poster','PushUpLock tracking a push-up in Bootcamp Mode'],
+ ['Get your reps in','Prop up your iPhone and the camera counts your push-ups. Want a challenge? Try Bootcamp Mode with Pro.','reps','PushUpLock counting push-ups with the iPhone camera during a workout'],
  ['Unlock your apps','Hit your goal and your apps open up until the next scheduled lock. Watch your streak grow and climb the ranks.','unlocked','PushUpLock showing 10 out of 10 push-ups and apps unlocked']
  ].map(([title,desc,img,alt],i)=>`<article><div><span class="step">0${i+1}</span><h3>${title}</h3><p>${desc}</p></div><img src="assets/${img}.jpg" alt="${alt}" loading="lazy" width="223" height="482"></article>`).join('')}</div>
 </section>
@@ -184,12 +187,12 @@ ${base?`<link rel="canonical" href="${escapeHTML(url)}">
 <header><div class="wrap bar">
  ${brand}
  <nav id="nav" aria-label="Main"><a href="${prefix}#how-it-works">How it works</a><a href="${prefix}tools/">Free tools</a><a href="${prefix}blog/">Blog</a><a href="${prefix}#faq">FAQ</a></nav>
- <a class="btn top-cta" href="${store}">${icon('apple')} Download free</a>
+ <a class="btn top-cta" href="${tracked(slug)}">${icon('apple')} Download free</a>
  <button class="menu-toggle" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
 </div></header>
 <main id="main">${content}</main>
 <section class="last block">
- <div class="wrap"><h2>Reps before <em>scrolls.</em></h2><p>Build a daily push-up habit with PushUpLock for iPhone.</p>${download}</div>
+ <div class="wrap"><h2>Reps before <em>scrolls.</em></h2><p>Build a daily push-up habit with PushUpLock for iPhone.</p>${download(slug)}</div>
 </section>
 <footer><div class="wrap">${brand}
  <a href="${prefix}tools/">Free tools</a>
@@ -229,7 +232,7 @@ if(base) write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xm
 const root=base||'./'
 write('llms.txt',`# PushUpLock
 
-> PushUpLock is an iPhone app by PopChunk LLC. It uses Apple Screen Time to block apps until a push-up goal is met. The iPhone camera counts repetitions on the device. One daily lock is free. Pro supports up to ten. Android is coming in Q1 2027.
+> PushUpLock is an iPhone app by PopChunk LLC. It uses Apple Screen Time to block apps until a push-up goal is met. The iPhone camera counts repetitions on the device. One daily lock is free. Pro supports up to ten and includes Bootcamp Mode, a push-up rhythm game. Android is coming in Q1 2027.
 
 ## Product
 

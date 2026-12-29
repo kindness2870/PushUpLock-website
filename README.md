@@ -10,9 +10,13 @@ This folder is the repository root. The editable source lives here. The generate
 
 ## Update the site
 
-Use Node 22. Edit the page templates, FAQ, tool definitions, rating and App Store link in `build.mjs`. Edit styles, tool behavior and media in the root `assets/`. The silent portrait H.264 video starts with the app lock screen, shows a standard workout, then returns to the lock screen before Bootcamp. The loop restarts after Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`.
+Use Node 22. Edit the page templates, FAQ, tool definitions, rating and App Store link in `build.mjs`. Edit styles, tool behavior and media in the root `assets/`. The silent portrait H.264 video starts with the app lock screen, shows a standard workout, then returns to the lock screen before Bootcamp. The loop restarts after Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`. The step 2 picture is a separate file, `reps.jpg`, so changing the poster doesn't affect it.
 
 Run `node build.mjs` from the repository root. This refreshes the portable root pages and the production copy in `docs/`. Preview your changes, then include both the updated source and regenerated files in your next upload. GitHub Pages serves the files in `docs/` directly and never runs this script. Avoid editing generated HTML by hand.
+
+## Download tracking
+
+Every download button uses an App Store campaign link named after its page, such as `website-home` or `website-push-up-timer`. See the results in App Store Connect under Analytics, Acquisition, Campaigns. Apple shows a campaign once at least five people have installed from it. The `tracked` function in `build.mjs` builds the links.
 
 ## Add an article
 
