@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kindness2870.github.io/PushUpLock-website/sitemap.xml

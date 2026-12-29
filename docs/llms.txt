@@ -1,0 +1,27 @@
+# PushUpLock
+
+> PushUpLock is an iPhone app by PopChunk LLC. It uses Apple Screen Time to block apps until a push-up goal is met. The iPhone camera counts repetitions on the device. One daily lock is free. Pro supports up to ten. Android is coming in Q1 2027.
+
+## Product
+
+- [How PushUpLock works](https://kindness2870.github.io/PushUpLock-website/#how-it-works)
+- [FAQ](https://kindness2870.github.io/PushUpLock-website/#faq)
+- [Download on the App Store](https://apps.apple.com/us/app/pushuplock-push-up-blocker/id6753698904)
+
+## Free browser tools
+
+[All tools](https://kindness2870.github.io/PushUpLock-website/tools/) run locally in the visitor's browser.
+
+- [Push-up set calculator](https://kindness2870.github.io/PushUpLock-website/push-up-calculator/): Split a push-up goal across sets, check off your reps and take the plan into the timer.
+- [Push-up interval timer](https://kindness2870.github.io/PushUpLock-website/push-up-timer/): Time your sets and rest breaks. Set the number of rounds, then start a hands-free countdown.
+- [Push-up calories burned calculator](https://kindness2870.github.io/PushUpLock-website/push-up-calories/): Estimate calories burned doing push-ups or other bodyweight exercises. For adults aged 19–59.
+- [Push-up rep counter](https://kindness2870.github.io/PushUpLock-website/push-up-counter/): Tap to count reps, log completed sets and track your running total without turning on a camera.
+- [Push-up tempo trainer](https://kindness2870.github.io/PushUpLock-website/push-up-tempo/): Follow a visual pace for each push-up. Choose how long to lower, hold and press back up.
+- [Push-up pyramid calculator](https://kindness2870.github.io/PushUpLock-website/push-up-pyramid/): Build a ladder of push-up sets, climb to your peak and work back down. Tick off each set as you finish.
+- [Push-up challenge planner](https://kindness2870.github.io/PushUpLock-website/push-up-challenge/): Turn a challenge goal into a list of remaining workouts. Factor in the push-ups you’ve already done.
+- [EMOM workout timer](https://kindness2870.github.io/PushUpLock-website/emom-timer/): Start a new set every minute. Choose a rep target and see how many reps your full session adds up to.
+- [Workout duration calculator](https://kindness2870.github.io/PushUpLock-website/workout-duration/): Estimate how long your sets will take, including rep speed and rest periods.
+- [Workout volume calculator](https://kindness2870.github.io/PushUpLock-website/workout-volume/): Compare two lifting sessions by total reps and weight moved. Use the same lift and weight unit for both.
+- [Lifting percentage calculator](https://kindness2870.github.io/PushUpLock-website/lifting-percentages/): Turn a known one-rep max into a training weight chart with loads rounded to your available increments.
+- [Barbell plate calculator](https://kindness2870.github.io/PushUpLock-website/barbell-plates/): Find the matching plates to put on each side of your bar for a target weight in pounds or kilograms.
+- [Running pace and splits calculator](https://kindness2870.github.io/PushUpLock-website/running-pace/): Calculate pace per kilometer and mile, speed and cumulative splits from a run distance and finish time.
