@@ -10,7 +10,7 @@ This folder is the repository root. The editable source lives here. The generate
 
 ## Update the site
 
-Use Node 22. Edit the page templates, FAQ, tool definitions, rating and App Store link in `build.mjs`. Edit styles, tool behavior and media in the root `assets/`. The silent portrait H.264 video loops through Bootcamp, the app lock screen, a standard workout and the lock screen again. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`.
+Use Node 22. Edit the page templates, FAQ, tool definitions, rating and App Store link in `build.mjs`. Edit styles, tool behavior and media in the root `assets/`. The silent portrait H.264 video starts with the app lock screen, shows a standard workout, then returns to the lock screen before Bootcamp. The loop restarts after Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`.
 
 Run `node build.mjs` from the repository root. This refreshes the portable root pages and the production copy in `docs/`. Preview your changes, then include both the updated source and regenerated files in your next upload. GitHub Pages serves the files in `docs/` directly and never runs this script. Avoid editing generated HTML by hand.
 
