@@ -28,7 +28,9 @@ if (video) {
   }
   function update() {
     toggle.classList.toggle('playing', !video.paused);
-    toggle.setAttribute('aria-label', (video.paused ? 'Play' : 'Pause') + ' app preview');
+    const spanish = document.documentElement.lang === 'es';
+    toggle.setAttribute('aria-label', spanish ? (video.paused ? 'Reproducir' : 'Pausar') + ' la vista previa de la app'
+      : (video.paused ? 'Play' : 'Pause') + ' app preview');
   }
   toggle.hidden = false;
   toggle.addEventListener('click', () => { enabled = video.paused; sync(); });
