@@ -2,6 +2,7 @@
 export default {
  lang:'en', dir:'', locale:'en-US', toolsSlug:'tools/', trackedPrefix:'website-',
  headline:'headline.svg', qr:'qr.svg', trainersImage:'trainers.webp',
+ video:'pushuplock.mp4', poster:'poster.jpg', social:'social.jpg', stepImages:['locked.jpg','reps.jpg','unlocked.jpg'],
  ui:{
   switchTo:'Español', skip:'Skip to content', mainNav:'Main', menu:'Navigation menu',
   how:'How it works', bootcamp:'Bootcamp', tools:'Free tools', blog:'Blog', faq:'FAQ', guides:'Guides',

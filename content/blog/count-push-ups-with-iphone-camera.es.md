@@ -13,7 +13,7 @@ PushUpLock sigue tu cuerpo con la cámara frontal y cuenta una repetición cada 
 3. Aléjate hasta que se vea todo tu cuerpo.
 4. Revisa que la pantalla diga Cuerpo detectado y empieza.
 
-{{image reps.jpg|PushUpLock siguiendo una flexión, con líneas sobre los hombros y los brazos}}
+{{image reps-es.jpg|PushUpLock siguiendo una flexión, con líneas sobre los hombros y los brazos}}
 
 ## Si no cuenta algunas repeticiones
 

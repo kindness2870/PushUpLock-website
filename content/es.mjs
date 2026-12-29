@@ -2,6 +2,7 @@
 export default {
  lang:'es', dir:'es/', locale:'es-419', toolsSlug:'herramientas/', trackedPrefix:'website-es-',
  headline:'headline-es.svg', qr:'qr-es.svg', trainersImage:'trainers-es.webp',
+ video:'pushuplock-es.mp4', poster:'poster-es.jpg', social:'social-es.jpg', stepImages:['locked-es.jpg','reps-es.jpg','unlocked-es.jpg'],
  ui:{
   switchTo:'English', skip:'Ir al contenido', mainNav:'Principal', menu:'Menú de navegación',
   how:'Cómo funciona', bootcamp:'Bootcamp', tools:'Herramientas', blog:'Blog', faq:'Preguntas', guides:'Guías',
