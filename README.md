@@ -1,12 +1,12 @@
 # PushUpLock website
 
-This folder is the repository root. The editable source lives here. The generated `docs/` folder is the GitHub Pages site for [PushUpLock](https://kindness2870.github.io/PushUpLock-website/). No app project, package installation or external build service is required.
+This folder is the repository root. The editable source lives here. The generated `docs/` folder is the GitHub Pages site for [PushUpLock](https://pushuplock.com/). No app project, package installation or external build service is required.
 
 ## Upload and preview
 
-- For a browser upload, select this folder’s **contents** so `build.mjs`, `articles.json`, `assets/` and `docs/` are at the top level. On Mac, press Command–Shift–Period to see hidden files. Check for `.gitignore`, `.nojekyll` and `docs/.nojekyll`.
-- The intended [Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is the **main** branch and **/docs** folder. No workflow is needed.
-- With Python 3, run `python3 preview.py` from this folder. Open [the project preview](http://127.0.0.1:8744/PushUpLock-website/) or [the root preview](http://127.0.0.1:8744/). Both serve only `docs/`. Stop with Control-C.
+- For a browser upload, select this folder’s **contents** so `build.mjs`, `articles.json`, `assets/` and `docs/` are at the top level. On Mac, press Command–Shift–Period to see hidden files. Check for `.gitignore`, `.nojekyll` and `docs/.nojekyll`. Keep `docs/CNAME`, which holds the custom domain.
+- The [Pages source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) is the **main** branch and **/docs** folder. No workflow is needed.
+- With Python 3, run `python3 preview.py` from this folder. Open [the preview](http://127.0.0.1:8744/), which matches the live site at the domain root. It serves only `docs/`. Stop with Control-C.
 
 ## Update the site
 
@@ -25,8 +25,13 @@ Open `articles.json`. It starts with an empty array. Add an object inside the br
 
 Run `node build.mjs` and check the Blog page and the new article at `blog/<slug>/`. The first article automatically removes the blog index’s noindex directive and adds the index and article to the sitemap. If removing an article or changing a slug, also remove the old generated article directory under both `blog/` and `docs/blog/` locally and in the repository. A web upload does not delete old files.
 
-## Change the public address later
+## Public address
 
-When a new domain is ready, change `SITE_URL` near the top of `build.mjs` to the full public HTTPS base, with a trailing slash. Use the domain root if the site moves to the root. Keep a project path only if it remains part of the public URL. Run `node build.mjs` again. For a single test build you can pass the complete URL as an argument instead. Domain and DNS setup are separate. No CNAME file is included.
+The site is live at [pushuplock.com](https://pushuplock.com/). The `www` address and the old [GitHub Pages address](https://kindness2870.github.io/PushUpLock-website/) redirect there. Two files hold the domain:
 
-Check the regenerated canonical tags, sharing URLs, structured data, `docs/llms.txt`, `docs/sitemap.xml` and `docs/robots.txt`. The project copy of robots.txt allows crawling and points to the sitemap. [Crawlers read robots.txt at the host root](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt), so the project cannot control the policy at kindness2870.github.io/robots.txt. On a dedicated domain served at the root, this file will be in the correct location. After launch, submit the active sitemap URL to Google Search Console.
+- `SITE_URL` near the top of `build.mjs` sets the canonical tags, sharing URLs, structured data and sitemap.
+- `docs/CNAME` tells GitHub Pages which domain to serve. The build leaves this file alone. Do not delete it.
+
+To move to another domain, set up its DNS and change the custom domain in the repository’s Pages settings, which updates `docs/CNAME`. Then change `SITE_URL` to the full public HTTPS base, with a trailing slash, and run `node build.mjs` again. For a single test build you can pass the complete URL as an argument instead.
+
+Check the regenerated canonical tags, sharing URLs, structured data, `docs/llms.txt`, `docs/sitemap.xml` and `docs/robots.txt`. [Crawlers read robots.txt at the host root](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt), and this site is served there, so `docs/robots.txt` applies. It allows crawling and points to the sitemap. Submit the active sitemap URL to Google Search Console.
