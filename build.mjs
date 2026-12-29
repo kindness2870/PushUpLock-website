@@ -2,7 +2,7 @@
 import {writeFileSync as write, mkdirSync, readFileSync, copyFileSync, readdirSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
-const SITE_URL = 'https://kindness2870.github.io/PushUpLock-website/'
+const SITE_URL = 'https://pushuplock.com/'
 const address = new URL(process.argv[2] ?? SITE_URL)
 if (address.protocol !== 'https:' || address.username || address.password || address.search || address.hash)
   throw Error('Supply the public HTTPS site URL including its project path.')
