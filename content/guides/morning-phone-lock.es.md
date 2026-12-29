@@ -4,7 +4,7 @@ heading: Bloquea tus apps por la mañana *hasta hacer flexiones*
 nav: Bloqueo matutino
 summary: Programa un bloqueo matutino en tu iPhone que no se quita hasta que haces tus flexiones. Aprende a configurarlo y a dejar abierto lo esencial.
 date: 2026-12-29
-image: locked.jpg
+image: locked-es.jpg
 alt: Una app del iPhone cubierta por la pantalla de bloqueo de PushUpLock
 
 ¿Quieres dejar de ver el teléfono en la cama? Bloquea tus apps antes de despertar. Con PushUpLock eliges una hora, por ejemplo las 6:30 de la mañana. Desde ese momento, las apps de tu iPhone quedan bloqueadas hasta que terminas tus flexiones.

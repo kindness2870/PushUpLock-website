@@ -121,7 +121,6 @@ const guideGlyphs={'bootcamp-mode':'game','morning-phone-lock':'clock','block-ti
 const pageCard=(c,p)=>card(href(c,p.folder==='blog'?'blog/'+p.key:p.key),guideGlyphs[p.key]||(p.folder==='blog'?'flame':'shield'),escapeHTML(p.nav||p.title),escapeHTML(p.summary))
 const inLanguage=(c,list)=>list.filter(p=>p.lang===c.l.lang)
 
-const stepImages=['locked','reps','unlocked']
 function home(c) {
 const {l}=c, h=l.home, a=c.prefix+'assets/'
 return `
@@ -136,7 +135,7 @@ return `
   <div class="stage">
    <div class="art">
     <div class="phone">
-      <video muted playsinline loop preload="none" poster="${a}poster.jpg" aria-label="${h.videoLabel}" src="${a}pushuplock.mp4"></video>
+      <video muted playsinline loop preload="none" poster="${a+l.poster}" aria-label="${h.videoLabel}" src="${a+l.video}"></video>
     </div>
     <div aria-hidden="true">${socials}</div>
     <button class="playback" hidden aria-label="${l.ui.playPreview}">${icon("play")}${icon("pause")}</button>
@@ -149,7 +148,7 @@ return `
 </div>
 <section class="wrap block" id="how-it-works">
  <h2>${h.howTitle}</h2>
- <div class="steps">${h.steps.map(([title,desc,alt],i)=>`<article><div><span class="step">0${i+1}</span><h3>${title}</h3><p>${desc}</p></div><img src="${a}${stepImages[i]}.jpg" alt="${alt}" loading="lazy" width="223" height="482"></article>`).join('')}</div>
+ <div class="steps">${h.steps.map(([title,desc,alt],i)=>`<article><div><span class="step">0${i+1}</span><h3>${title}</h3><p>${desc}</p></div><img src="${a+l.stepImages[i]}" alt="${alt}" loading="lazy" width="223" height="482"></article>`).join('')}</div>
  <a class="more" href="${href(c,'bootcamp-mode')}">${h.bootcampLink} ${icon('arrow')}</a>
 </section>
 <section class="reviews block" id="reviews"><div class="wrap">
@@ -230,7 +229,7 @@ function page(l,key,kind,{title,desc,draw,data={}}){
  if(kind==='home') schema={'@graph':[{...app(l),description:desc,...(base&&{url,image:base+'assets/icon.png'})},faqSchema(l.qa)]}
  else if(kind==='article') {
   const list=questions(l,data.body)
-  const article={'@type':data.folder==='blog'?'BlogPosting':'Article',headline:plain(data.title),description:desc,inLanguage:l.lang,datePublished:data.date,dateModified:data.updated||data.date,author:person,publisher:{'@type':'Organization',name:'PopChunk LLC'},about:{'@type':'MobileApplication',name:'PushUpLock',operatingSystem:'iOS',applicationCategory:'HealthApplication',sameAs:store},...(base&&{url,mainEntityOfPage:url,image:base+'assets/'+(data.image||'social.jpg')})}
+  const article={'@type':data.folder==='blog'?'BlogPosting':'Article',headline:plain(data.title),description:desc,inLanguage:l.lang,datePublished:data.date,dateModified:data.updated||data.date,author:person,publisher:{'@type':'Organization',name:'PopChunk LLC'},about:{'@type':'MobileApplication',name:'PushUpLock',operatingSystem:'iOS',applicationCategory:'HealthApplication',sameAs:store},...(base&&{url,mainEntityOfPage:url,image:base+'assets/'+(data.image||l.social)})}
   schema=list.length?{'@graph':[article,faqSchema(list)]}:article
  }
  else if(kind==='blog') schema={'@type':'Blog',name:plain(l.blogPage.h1),description:desc,inLanguage:l.lang,author:person,...(base&&{url})}
@@ -252,7 +251,7 @@ ${base?`<link rel="canonical" href="${escapeHTML(url)}">
 ${languages.map(x=>`<link rel="alternate" hreflang="${x.lang}" href="${escapeHTML(base+routes[x.lang][key])}">`).join('\n')}
 <link rel="alternate" hreflang="x-default" href="${escapeHTML(base+routes.en[key])}">
 <meta property="og:url" content="${escapeHTML(url)}">
-<meta property="og:image" content="${escapeHTML(base)}assets/social.jpg">
+<meta property="og:image" content="${escapeHTML(base)}assets/${l.social}">
 <meta property="og:image:alt" content="${u.socialAlt}">
 <meta name="twitter:card" content="summary_large_image">`:''}
 <meta property="og:type" content="${kind==='article'?'article':'website'}">

@@ -4,7 +4,7 @@ heading: Cómo bloquear TikTok *hasta hacer ejercicio*
 nav: Bloquear TikTok hasta hacer ejercicio
 summary: Bloquea TikTok en tu iPhone hasta hacer tus flexiones. Sigue cinco pasos, cierra el atajo del navegador y soluciona el bloqueo si no funciona.
 date: 2026-12-29
-image: reps.jpg
+image: reps-es.jpg
 alt: PushUpLock contando flexiones con la cámara del iPhone
 
 Para bloquear TikTok hasta hacer ejercicio, necesitas un bloqueador que se abra cuando terminas de entrenar y no cuando se acaba un temporizador. PushUpLock lo hace con flexiones. Bloquea TikTok junto con tus demás apps, cuenta tus repeticiones con la cámara y las desbloquea cuando llegas a tu meta.

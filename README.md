@@ -20,8 +20,8 @@ Run `node build.mjs` from the repository root. This refreshes the portable root 
 
 ### Media
 
-- `pushuplock.mp4` is the silent portrait H.264 video on the homepage, in both languages. It starts with the app lock screen, shows a standard workout, then returns to the lock screen before Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`. Keep it near 900 kbps (about 3 MB). Lower rates smear the small text.
-- `reps.jpg` is the step 2 picture. It is separate from the poster.
+- `pushuplock.mp4` is the silent portrait H.264 video on the English homepage. `pushuplock-es.mp4` is the Spanish one. Both start with the app lock screen, show a standard workout, then return to the lock screen before Bootcamp. Each lock screen lasts 1.5 seconds. If replacing it, also update `poster.jpg` and `social.jpg`, or `poster-es.jpg` and `social-es.jpg`. Keep it near 900 kbps (about 3 MB). Lower rates smear the small text.
+- `locked.jpg`, `reps.jpg` and `unlocked.jpg` are the step pictures. The Spanish pages use the same names ending in `-es`. Each language lists its own media at the top of `content/en.mjs` and `content/es.mjs`.
 - `paint.webp` is the red background texture.
 - `headline.svg` and `headline-es.svg` are the homepage headlines, drawn as shapes.
 - `qr.svg` and `qr-es.svg` hold tracked App Store links. They only show on computers.
