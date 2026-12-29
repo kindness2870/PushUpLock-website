@@ -77,7 +77,7 @@ const home=`
   <div class="stage">
    <div class="art">
     <div class="phone">
-      <video muted playsinline loop preload="none" poster="assets/poster.jpg" aria-label="PushUpLock tracks push-ups in Bootcamp and a standard workout. Between sets, the lock screen prompts you to do your push-ups to unlock the app." src="assets/pushuplock.mp4"></video>
+      <video muted playsinline loop preload="none" poster="assets/poster.jpg" aria-label="The app lock screen prompts you to do push-ups. PushUpLock counts reps in a standard workout, shows the lock screen again, then tracks a Bootcamp set." src="assets/pushuplock.mp4"></video>
     </div>
     <div aria-hidden="true">${socials}</div>
     <button class="playback" hidden aria-label="Play app preview">${icon("play")}${icon("pause")}</button>
