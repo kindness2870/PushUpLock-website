@@ -15,6 +15,7 @@
 - [Block TikTok until you exercise](./block-tiktok-until-you-exercise/): Block TikTok on your iPhone until you’ve done your push-ups. Follow five steps, close the browser loophole and fix TikTok if it isn’t locking.
 - [Pushscroll alternative](./pushscroll-alternative/): PushUpLock and Pushscroll both make you exercise before you scroll. Compare how each one unlocks apps, what’s free and which phones they support.
 - [Push Up Arena alternative](./push-up-arena-alternative/): Push Up Arena is a push-up battle game. PushUpLock blocks your apps until you do your push-ups. Compare features, free options and phones.
+- [Military push-ups by country](./military-push-up-requirements/): The push-ups each army asks for, country by country, with the source for every number. Includes the US, Spain, Ireland, Poland, Singapore and more.
 
 ## Articles
 
@@ -47,3 +48,4 @@
 - [Bloquear TikTok hasta hacer ejercicio](./es/bloquear-tiktok-hasta-hacer-ejercicio/): Bloquea TikTok en tu iPhone hasta hacer tus flexiones. Sigue cinco pasos, cierra el atajo del navegador y soluciona el bloqueo si no funciona.
 - [Alternativa a Pushscroll](./es/alternativa-a-pushscroll/): PushUpLock y Pushscroll te hacen ejercitarte antes de usar tus apps. Compara cómo desbloquea cada una, qué es gratis y en qué teléfonos funcionan.
 - [Alternativa a Push Up Arena](./es/alternativa-a-push-up-arena/): Push Up Arena es un juego de batallas con flexiones. PushUpLock bloquea tus apps hasta que haces tus flexiones. Compara funciones, opciones gratis y teléfonos.
+- [Flexiones militares por país](./es/flexiones-requisitos-militares-por-pais/): Cuántas flexiones pide cada ejército, país por país y con la fuente de cada número. Incluye España, México, Estados Unidos, Polonia, Singapur y más.
