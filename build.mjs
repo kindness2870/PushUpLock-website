@@ -55,7 +55,7 @@ function readPages(folder) {
     return {...meta,key,lang,folder,body:text.slice(split+2).trim()}
   })
 }
-const order=['bootcamp-mode','morning-phone-lock','block-tiktok-until-you-exercise','pushscroll-alternative','push-up-arena-alternative','military-push-up-requirements']
+const order=['bootcamp-mode','morning-phone-lock','block-tiktok-until-you-exercise','pushscroll-alternative','push-up-arena-alternative','military-push-up-requirements','push-up-chart-by-age-men']
 const guides=readPages('guides').sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key))
 const posts=readPages('blog').sort((a,b)=>b.date.localeCompare(a.date))
 // Every page, keyed the same in each language, so links and hreflang tags can find the matching page.
@@ -94,7 +94,7 @@ function markdown(c,body) {
     if(lines[0].startsWith('|')) {
       const [top,...rows]=lines.map(line=>line.split('|').slice(1,-1).map(cell=>inline(c,cell.trim())))
       if(rows.some(row=>row.length!==top.length)) throw Error('Uneven table in '+c.key)
-      return `<div class="table${top.length>4?' wide':''}${rows.every(row=>/^\d+$/.test(row.at(-1)))?' numbers':''}"><table><thead><tr>${top.map(t=>t?`<th scope="col">${t}</th>`:'<td></td>').join('')}</tr></thead><tbody>${rows.map(([first,...cells])=>`<tr><th scope="row">${first}</th>${cells.map((cell,i)=>`<td data-label="${top[i+1]}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      return `<div class="table${top.length>4?' wide':top.length===4?' four':''}${rows.every(row=>/^\d+$/.test(row.at(-1)))?' numbers':''}"><table><thead><tr>${top.map(t=>t?`<th scope="col">${t}</th>`:'<td></td>').join('')}</tr></thead><tbody>${rows.map(([first,...cells])=>`<tr><th scope="row">${first}</th>${cells.map((cell,i)=>`<td data-label="${top[i+1]}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
     }
     if(lines.every(line=>line.startsWith('- '))) return `<ul>${lines.map(line=>`<li>${inline(c,line.slice(2))}</li>`).join('')}</ul>`
     if(lines.every(line=>/^\d+\. /.test(line))) return `<ol>${lines.map(line=>`<li>${inline(c,line.replace(/^\d+\. /,''))}</li>`).join('')}</ol>`
