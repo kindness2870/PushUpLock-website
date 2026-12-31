@@ -16,6 +16,7 @@
 - [Pushscroll alternative](https://pushuplock.com/pushscroll-alternative/): PushUpLock and Pushscroll both make you exercise before you scroll. Compare how each one unlocks apps, what’s free and which phones they support.
 - [Push Up Arena alternative](https://pushuplock.com/push-up-arena-alternative/): Push Up Arena is a push-up battle game. PushUpLock blocks your apps until you do your push-ups. Compare features, free options and phones.
 - [Military push-ups by country](https://pushuplock.com/military-push-up-requirements/): The push-ups each army asks for, country by country, with the source for every number. Includes the US, Spain, Ireland, Poland, Singapore and more.
+- [Push-ups by age for men](https://pushuplock.com/push-up-chart-by-age-men/): How many push-ups a man should be able to do in a row at each age, from 15 to 69. See the first goal, a good number and an excellent one.
 
 ## Articles
 
@@ -49,3 +50,4 @@
 - [Alternativa a Pushscroll](https://pushuplock.com/es/alternativa-a-pushscroll/): PushUpLock y Pushscroll te hacen ejercitarte antes de usar tus apps. Compara cómo desbloquea cada una, qué es gratis y en qué teléfonos funcionan.
 - [Alternativa a Push Up Arena](https://pushuplock.com/es/alternativa-a-push-up-arena/): Push Up Arena es un juego de batallas con flexiones. PushUpLock bloquea tus apps hasta que haces tus flexiones. Compara funciones, opciones gratis y teléfonos.
 - [Flexiones militares por país](https://pushuplock.com/es/flexiones-requisitos-militares-por-pais/): Cuántas flexiones pide cada ejército, país por país y con la fuente de cada número. Incluye España, México, Estados Unidos, Polonia, Singapur y más.
+- [Flexiones por edad para hombres](https://pushuplock.com/es/tabla-de-flexiones-por-edad-hombres/): Cuántas flexiones seguidas debería hacer un hombre según su edad, de los 15 a los 69 años. Mira la primera meta, un buen número y uno excelente.
